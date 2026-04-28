@@ -1,0 +1,47 @@
+# Illustrative output shape — NOT a real strategy. Intended to show the schema.
+name: Example Pullback Strategy
+summary: >-
+  Trade pullbacks into the higher-timeframe trend on a lower timeframe, with a
+  fixed-R stop below the swing.
+source_video: videos/example.mp4
+duration_seconds: 1842.0
+timeframes:
+  - "1H"
+  - "5m"
+instruments:
+  - SPY
+  - QQQ
+market_regime: trending
+indicators_required:
+  - "EMA(20)"
+  - "EMA(50)"
+  - "ATR(14)"
+  - VWAP
+entry:
+  - description: 1H trend must be up
+    conditions:
+      - "EMA(20) > EMA(50) on 1H"
+      - "price above EMA(20) on 1H"
+    timeframe: "1H"
+  - description: 5m pullback to EMA(20) and bullish reaction
+    conditions:
+      - "price touches EMA(20) on 5m"
+      - "5m candle closes above its open within 3 bars of touch"
+    timeframe: "5m"
+exit:
+  - description: Take profit at 2R
+    conditions:
+      - "price reaches entry + 2 * (entry - stop)"
+invalidation:
+  - description: Stop below the pullback swing low
+    conditions:
+      - "5m close below the swing low that preceded the entry signal"
+risk_management:
+  - "Risk 0.5% of account per trade"
+  - "No more than 2 concurrent positions"
+external_factors:
+  - "Avoid new entries within 30m of major scheduled news"
+edge_cases:
+  - "Skip on inside-day session opens — pattern fails ~60% of the time per teacher"
+example_frame_ids: [42, 89, 127, 201]
+extra: {}
