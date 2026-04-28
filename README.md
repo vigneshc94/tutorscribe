@@ -67,7 +67,7 @@ brew install ffmpeg            # macOS
 # or: sudo apt install ffmpeg  # Ubuntu/Debian
 
 # Clone + install
-git clone https://github.com/<your-username>/tutorscribe.git
+git clone https://github.com/vigneshc94/tutorscribe.git
 cd tutorscribe
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e .
